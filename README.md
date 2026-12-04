@@ -51,6 +51,8 @@ The production build is the `dist/` folder from `npm run build`. No server-side 
 
 This repository is the user site at `https://yoonju04.github.io/`, so `base` in `vite.config.ts` stays `"/"`.
 
-Pushes to `main` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). That workflow installs dependencies, builds `dist/`, and deploys it with the official GitHub Pages actions. In the repository settings, Pages source is **GitHub Actions**.
+Pushes to `main` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). That workflow installs dependencies, builds `dist/`, and deploys it with the official GitHub Pages actions.
+
+Set **Settings → Pages → Source** to **GitHub Actions**. Until that is selected, GitHub still publishes the files on `main`, so the live site is not the built `dist/`.
 
 A project site (`https://<user>.github.io/<repo>/`) would instead set `base` to `"/<repo>/"`.

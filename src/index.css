@@ -1,0 +1,442 @@
+:root {
+  color-scheme: light;
+  --paper: #f3efe6;
+  --card: #fbf8f2;
+  --ink: #1c1915;
+  --muted: #5f584e;
+  --line: #ddd4c6;
+  --line-strong: #c9bfb0;
+  --green: #1f4d3a;
+  --green-soft: #e7f0eb;
+  --project: #1e3a5f;
+  --education: #6b3f2a;
+  --publication: #5c3d6e;
+  --experience: #1f4d3a;
+  --shadow: 0 1px 0 rgb(28 25 21 / 4%);
+  font-family: "Figtree", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 420px at 10% -10%, rgb(31 77 58 / 6%), transparent 60%),
+    var(--paper);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.4rem 0.7rem;
+  z-index: 2;
+}
+
+.skip:focus {
+  top: 0.6rem;
+}
+
+.page {
+  width: min(820px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 4.5rem;
+}
+
+.mast h1 {
+  margin: 0.15rem 0 0;
+  font-family: "Newsreader", "Noto Sans KR", serif;
+  font-weight: 560;
+  font-size: clamp(3.4rem, 12vw, 6.4rem);
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+.ko {
+  margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin: 1.15rem 0 0;
+  font-size: 0.98rem;
+}
+
+.meta span {
+  color: var(--ink);
+}
+
+.meta a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+}
+
+.meta a:hover {
+  color: var(--green);
+}
+
+.summary {
+  margin: 1.35rem 0 0;
+  max-width: 38rem;
+  font-family: "Newsreader", "Noto Sans KR", serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 450;
+  font-style: italic;
+  line-height: 1.35;
+  color: #2c2822;
+}
+
+.about {
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.about h2,
+.timeline h2 {
+  margin: 0;
+  font-family: "Figtree", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about p {
+  margin: 0.85rem 0 0;
+  max-width: 66ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.personal {
+  color: var(--muted);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  margin-top: 1.1rem !important;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.tools span {
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.timeline {
+  margin-top: 2.6rem;
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  margin-bottom: 1.4rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filters button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.2rem 0.15rem 0.28rem;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+
+.filters button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--green);
+}
+
+.filters button:focus-visible,
+.preview:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.year-block {
+  display: grid;
+  grid-template-columns: 5.4rem 1fr;
+  column-gap: 0.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.year {
+  margin: 0.15rem 0 0;
+  font-family: "Newsreader", serif;
+  font-size: 1.7rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1rem 0.85rem;
+  border-left: 3px solid var(--project);
+}
+
+.card.type-project {
+  border-left-color: var(--project);
+}
+
+.card.type-education {
+  border-left-color: var(--education);
+}
+
+.card.type-publication {
+  border-left-color: var(--publication);
+}
+
+.card.type-experience {
+  border-left-color: var(--experience);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: baseline;
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--project);
+}
+
+.type-education .tag {
+  color: var(--education);
+}
+
+.type-publication .tag {
+  color: var(--publication);
+}
+
+.type-experience .tag {
+  color: var(--experience);
+}
+
+.dates {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.card-title {
+  margin: 0.45rem 0 0;
+  font-family: "Newsreader", "Noto Sans KR", serif;
+  font-size: 1.35rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.card-title.has-ko {
+  font-family: "Noto Sans KR", "Figtree", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+.card-sub {
+  margin: 0.28rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.preview {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem 0.24rem 0.55rem;
+  cursor: pointer;
+  font-size: 0.86rem;
+}
+
+.preview:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.preview-mark {
+  font-family: "Newsreader", serif;
+  font-size: 1rem;
+  line-height: 1;
+  width: 0.8rem;
+  text-align: center;
+}
+
+.detail {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.detail p {
+  margin: 0 0 0.7rem;
+  max-width: 68ch;
+  font-size: 0.98rem;
+  line-height: 1.58;
+  word-break: keep-all;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.2rem 0 0.75rem;
+  padding: 0;
+}
+
+.tech li {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--green-soft);
+  border-radius: 999px;
+  padding: 0.16rem 0.5rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+  margin: 0;
+}
+
+.links a {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.colophon {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.colophon p {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .page {
+    width: min(820px, calc(100% - 1.5rem));
+    padding-top: 1.8rem;
+  }
+
+  .year-block {
+    grid-template-columns: 1fr;
+    row-gap: 0.35rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .year {
+    font-size: 1.45rem;
+  }
+
+  .entries {
+    padding-left: 0.85rem;
+  }
+
+  .card-top {
+    align-items: flex-start;
+  }
+
+  .dates {
+    max-width: 46%;
+  }
+
+  .card-title {
+    font-size: 1.22rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,1 +1,56 @@
-# yoonju04.github.io
+# Yoonjoo Cheong
+
+Personal portfolio for Yoonjoo Cheong (정윤주). A static Vite + React site: a short about section, then a year-grouped timeline. Each card opens a preview with the description, tools, and links.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server is [http://127.0.0.1:4731](http://127.0.0.1:4731).
+
+```bash
+npm run build    # typecheck and write dist/
+npm run preview  # serve dist/ on port 4731
+npm run lint
+```
+
+## Edit the content
+
+Everything visitors read is in [`src/content/profile.ts`](src/content/profile.ts).
+
+- **Email and phone** are in `contact`. Values that are empty or start with `REPLACE_WITH_` are hidden. The current values are the ones on the resume.
+- **Outside-work line.** `personal` is intentionally empty. Put one true sentence there if you want it. Leave it blank rather than inventing a hobby.
+- **A job or internship.** Copy any object in `entries`, set `type` to `"Experience"`, and fill `year`, `sort` (an `YYYY-MM-DD` key; newer dates sort first), `dateLabel`, `title`, `subtitle`, `body`, `tech`, and `links`. The Experience filter appears on its own once an entry exists.
+- **A new project, talk, or school line** uses the same object. `year` is the timeline header. `sort` only controls order inside that year.
+
+Keep claims to dates, roles, and numbers you can point at. In particular, do not add:
+
+- Westcliff University
+- Accuracy or F1 figures for the CAN intrusion-detection work, until the resume and the repository agree
+- Wording that she built the Alpha world model (that entry is an evaluation of an existing model)
+- The Virtual Autorace final-round outcome
+- Run counts, accuracy, or significance tests for the falsification paper (it is in progress)
+- A second card for the same paper
+- Links to the private VLA or Laya repositories, or to `cloud_based`
+
+## Deploy
+
+The production build is the `dist/` folder from `npm run build`. No server-side runtime.
+
+### Vercel
+
+1. Import the repository.
+2. Framework preset: Vite.
+3. Build command: `npm run build`. Output directory: `dist`.
+4. Leave `base` in `vite.config.ts` as `"/"`.
+
+### GitHub Pages
+
+This repository is the user site at `https://yoonju04.github.io/`, so `base` in `vite.config.ts` stays `"/"`.
+
+Pushes to `main` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). That workflow installs dependencies, builds `dist/`, and deploys it with the official GitHub Pages actions. In the repository settings, Pages source is **GitHub Actions**.
+
+A project site (`https://<user>.github.io/<repo>/`) would instead set `base` to `"/<repo>/"`.

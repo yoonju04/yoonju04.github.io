@@ -12,9 +12,21 @@ type Filter = EntryType | "All";
 const caseNotes: Record<string, [string,string,string,string]> = {
   "falsification-paper": [
     "Curiosity · Courage",
-    "Can code-aware hints improve the search for specification violations?",
-    "Designed a simulation-based fault injection and search pipeline; safety verdicts remain deterministic rather than delegated to a language model.",
-    "Compare against random search and surrogate-only search on ARCH-COMP. Research in progress; results are not ready to report."
+    "Can code-aware hints reduce the cost of finding specification violations?",
+    "Investigated code-derived guidance, fine-tuning, candidate editing and oracle diagnostics using controlled ARCH-COMP experiments.",
+    "Negative results narrowed the research question to candidate selection and initialization; end-to-end improvement remains unconfirmed."
+  ],
+  "sil-hackathon": [
+    "Curiosity · Courage",
+    "When does a backup controller fail to recover safely?",
+    "The pipeline combines CARLA fault injection, GP-guided sampling and deterministic safety monitoring.",
+    "149 graded runs informed the boundary analysis; all 13 tested drift cases triggered late or missed switches. Simulation only."
+  ],
+  "cloud-validation": [
+    "Collaboration · Curiosity",
+    "How can engineers reproduce failures caused by execution context?",
+    "The prototype connects telemetry, evidence capsules, replay, hypothesis tracking and approval-gated verification.",
+    "Local emulated-contention demo: 82/82 consumed messages match during replay. Actual AWS deployment is pending."
   ],
   "vla-scheduler": [
     "Curiosity",
@@ -66,10 +78,10 @@ function App() {
         Skip to about
       </a>
       <div className="page">
-        <nav className="nav" aria-label="Main navigation"><a className="wordmark" href="#top">YC<span>✳</span></a><div><a href="#about">Story</a><a href="#values">Values</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+        <nav className="nav" aria-label="Main navigation"><a className="wordmark" href="#top">YC<span>✳</span></a><div><a href="#about">Story</a><a href="#values">Values</a><a href="#work">Research</a><a href="#contact">Contact</a></div></nav>
         <header className="mast" id="top">
           <div className="hero-meta"><span>ENGINEERING / RESEARCH / 2026</span><span>{profile.location} · {profile.nameKo}</span></div>
-          <div className="hero-grid"><div><p className="eyebrow">HELLO, I'M {profile.name.toUpperCase()}</p><h1>Driven by<br/>curiosity.<br/><em>Unafraid of<br/>failure.</em></h1></div><div className="hero-side"><span className="asterisk" aria-hidden="true">✳</span><p>I started by building a small autonomous vehicle. Today, I explore how complex intelligent systems fail—and how we can make them more trustworthy.</p><a className="cta" href="#work">Explore my work ↘</a><p className="hero-links"><a href={profile.contact.github}>GitHub ↗</a> · <a href={profile.contact.linkedin}>LinkedIn ↗</a></p></div></div>
+          <div className="hero-grid"><div><p className="eyebrow">HELLO, I'M {profile.name.toUpperCase()}</p><h1>Driven by<br/>curiosity.<br/><em>Unafraid of<br/>failure.</em></h1></div><div className="hero-side"><span className="asterisk" aria-hidden="true">✳</span><p>Automobile & IT Convergence undergraduate at Kookmin University. I study how autonomous systems fail, how to find those failures efficiently, and how to turn them into reproducible engineering evidence.</p><a className="cta" href="#work">Explore my work ↘</a><p className="hero-links"><a href={profile.contact.github}>GitHub ↗</a> · <a href={profile.contact.linkedin}>LinkedIn ↗</a></p></div></div>
           <div className="hero-foot">AUTOMOTIVE CYBERSECURITY <span> / </span> AUTONOMOUS SYSTEMS <span> / </span> AI-DRIVEN VERIFICATION</div>
         </header>
         <section id="about" className="story" aria-labelledby="about-heading">
@@ -78,7 +90,31 @@ function App() {
           <figure className="origin-figure"><svg viewBox="0 0 420 330" role="img" aria-label="Conceptual diagram of the CAD vehicle control architecture"><g fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="112" y="35" width="196" height="258" rx="20"/><rect x="73" y="60" width="39" height="68" rx="8"/><rect x="308" y="60" width="39" height="68" rx="8"/><rect x="73" y="215" width="39" height="68" rx="8"/><rect x="308" y="215" width="39" height="68" rx="8"/><rect x="158" y="120" width="104" height="65"/><rect x="160" y="47" width="100" height="34"/><rect x="160" y="230" width="100" height="42"/><path d="M210 81V120 M210 185V230 M112 95H158V145 M262 145H308V95"/><circle cx="185" cy="64" r="8"/><circle cx="235" cy="64" r="8"/><path strokeDasharray="4 5" d="M20 64H160 M262 154H398 M20 251H160"/></g><g fill="currentColor" fontSize="10" fontFamily="monospace"><text x="20" y="55">SENSORS</text><text x="275" y="145">CONTROL</text><text x="20" y="242">DRIVETRAIN</text><text x="210" y="145" textAnchor="middle">ARDUINO</text><text x="210" y="162" textAnchor="middle">CONTROL LOGIC</text><text x="210" y="254" textAnchor="middle">MOTOR / GEARS</text></g></svg><figcaption>FIG. 01 — UNIVERSITY CAD PROJECT / CONCEPTUAL SYSTEM DIAGRAM</figcaption><div className="origin-tags">CAD · Arduino · Embedded C/C++ · Sensors · Bluetooth</div></figure></div><div className="origin-evidence" id="origin-evidence"><div><span>DESIGN DECISION</span><p>Proposed a shared mounting plate for the front ultrasonic and line-following sensors, and explored integrating multiple modules on one Arduino.</p></div><div><span>ITERATION</span><p>Separated Bluetooth handling and driving functions, introduced servo steering, and revised the control loop to allow manual/autonomous mode switching.</p></div><div><span>LIMITATION & LESSON</span><p>Investigated recurring motor damage and Bluetooth issues. The motor failure cause was not conclusively identified in my notes. Integration and debugging matter as much as initial design.</p></div></div>
         </section>
         <section id="values" className="philosophy" aria-labelledby="philosophy-heading"><div className="section-label"><span>02 / THE SHIFT</span><span>ENGINEERING PHILOSOPHY</span></div><div className="spread"><h2 id="philosophy-heading">Success is an outcome,<br/><em>not a starting point.</em></h2><div><p>Early in my academic journey, I often chose problems with promising outcomes. Research taught me that prioritizing success can limit the depth of exploration.</p><p>Today, I would rather pursue a question I genuinely want to answer than one that simply promises an impressive result. I want to spend my life asking difficult questions, embracing uncertainty and building meaningful things with others.</p></div></div><div className="principles"><div><span>01 / BUILD TOGETHER</span><h3>Collaboration</h3><p>No one builds a vehicle alone. I value the different perspectives and expertise needed to turn a shared vision into a working system.</p><a href="#origin-evidence">CAD vehicle — hardware and software integration ↓</a></div><div><span>02 / EMBRACE UNCERTAINTY</span><h3>Courage</h3><p>I choose meaningful challenges even when success is uncertain. A failed experiment is a reason to examine my assumptions, not to hide the evidence.</p><a href="#entry-virtual-autorace-2025" onClick={() => {setFilter("All"); setOpenId("virtual-autorace-2025");}}>MORAI — reconsidering a navigation design ↓</a></div><div><span>03 / SEEK ANSWERS</span><h3>Curiosity</h3><p>I pursue questions I genuinely want to answer, rather than topics chosen merely to look impressive. Curiosity keeps me exploring when progress is slow.</p><a href="#entry-alpha-2026" onClick={() => {setFilter("All"); setOpenId("alpha-2026");}}>World model — questioning its predictions ↓</a></div></div></section>
-        <section className="research-intro" id="work"><div className="section-label"><span>03 / THE PRESENT</span><span>SELECTED WORK & EXPERIENCE</span></div><h2>Engineering for<br/>the <em>unexpected.</em></h2><div className="spread"><p className="lead">How can we build intelligent systems that remain trustworthy when things go wrong?</p><div><p>My work explores this question across automotive cybersecurity, autonomous driving and AI-assisted verification. The projects below are different attempts to understand failure, challenge assumptions and build more dependable systems.</p><p>I am pursuing a B.S. in Automobile & IT Convergence at Kookmin University and seeking research or software engineering internships.</p></div></div></section>
+        <section className="research-intro" id="work"><div className="section-label"><span>03 / THE PRESENT</span><span>SELECTED WORK & EXPERIENCE</span></div><h2>Engineering for<br/>the <em>unexpected.</em></h2><div className="spread"><p className="lead">How can we build intelligent systems that remain trustworthy when things go wrong?</p><div><p>My research connects three questions: how to detect threats in vehicle networks, how to expose unsafe autonomous-system behavior, and how to reproduce failures so engineers can investigate them. I distinguish demonstrated results from hypotheses and work in progress.</p><p>I am pursuing a B.S. in Automobile & IT Convergence at Kookmin University and seeking research or software engineering internships.</p></div></div></section>
+
+        <section className="featured" aria-labelledby="featured-heading">
+          <div className="section-label"><span>SELECTED RESEARCH</span><span>PROBLEM / EVIDENCE / LIMITS</span></div>
+          <h2 id="featured-heading">Research in focus.</h2>
+          <div className="featured-grid">
+            {[
+              {id:"falsification-paper",number:"01",metric:"14/20 vs 6/20",caption:"GP vs original Laya · v6",status:"Ongoing research"},
+              {id:"sil-hackathon",number:"02",metric:"149 runs",caption:"Graded simulation boundary analysis",status:"Hackathon submission"},
+              {id:"cloud-validation",number:"03",metric:"82/82",caption:"Consumed messages matched in local replay",status:"Local prototype"},
+              {id:"can-ids-experience",number:"04",metric:"First author",caption:"KSAE 2026 Spring Conference",status:"Conference publication"}
+            ].map(item => {
+              const entry = profile.entries.find(e => e.id === item.id);
+              if (!entry) return null;
+              return <article className="featured-card" key={item.id}>
+                <div className="card-top"><span>{item.number} / {item.status}</span></div>
+                <h3>{entry.title}</h3>
+                <p>{caseNotes[item.id]?.[1]}</p>
+                <div className="featured-metric">{item.metric}</div><p className="card-sub">{item.caption}</p>
+                <p className="featured-evidence">{caseNotes[item.id]?.[3]}</p>
+                <div className="featured-links"><a href={`#entry-${item.id}`} onClick={() => {setFilter("All");setOpenId(item.id);}}>Case study ↓</a>{entry.links[0] && <a href={entry.links[0].href}>Evidence ↗</a>}</div>
+              </article>;
+            })}
+          </div>
+        </section>
 
         <section className="timeline" aria-labelledby="timeline-heading">
           <div className="timeline-head">

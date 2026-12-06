@@ -6,6 +6,11 @@ import { defineConfig } from "vite";
 export default defineConfig({
   base: "/",
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      input: { main: "index.html", academic: "academic/index.html" },
+    },
+  },
   server: {
     host: "0.0.0.0",
     port: 4731,

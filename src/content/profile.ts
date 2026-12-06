@@ -389,6 +389,29 @@ export const profile: Profile = {
       ],
     },
     {
+      "id": "uav-fuzzing",
+      "type": "Project",
+      "year": 2025,
+      "sort": "2025-04-30",
+      "dateLabel": "Nov 2024 – Apr 2025",
+      "title": "UAV Fuzzing & Wireless Security Research",
+      "subtitle": "KUSE · Kookmin University · attack-scenario design",
+      "body": [
+        "At KUSE, I worked on UAV fuzzing and wireless security. I designed GPS-jamming scenarios and studied how drone fail-safe behavior differs between communication loss and navigation-signal disruption.",
+        "I gained hands-on experience setting up GNU Radio and HackRF research environments and explored PX4 and Gazebo simulation.",
+        "This project focused on scenario design and analysis; successful live jamming or hardware-level validation is not claimed."
+      ],
+      "tech": [
+        "GNU Radio",
+        "HackRF",
+        "PX4",
+        "Gazebo",
+        "UAV Fuzzing",
+        "Wireless Security"
+      ],
+      "links": []
+    },
+    {
       id: "kookmin",
       type: "Education",
       year: 2024,

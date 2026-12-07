@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#060926" />
+<meta name="theme-color" content="#071033" />
 <meta name="description" content="Yoonjoo Cheong (정윤주) — automotive cybersecurity, autonomous-system safety and AI-assisted verification." />
 <meta property="og:title" content="Yoonjoo Cheong — Portfolio" />
 <meta property="og:description" content="Automotive cybersecurity, autonomous-system safety and AI-assisted verification." />
@@ -12,18 +12,18 @@
 <title>Yoonjoo Cheong — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" />
 <style>
   /* Calm sci-fi: near-black blue, soft cyan + periwinkle, hairline rules.
-     Type: Geist (UI), Instrument Serif italic (accents), Geist Mono (labels). */
+     Type: Space Grotesk (headings + text), Space Mono (labels), Noto Sans KR (Hangul). */
   :root{
-    --paper:#05060d; --ink:#e6ebf5; --muted:#8e98b3; --line:rgba(230,235,245,.13); --rule:rgba(230,235,245,.24);
+    --paper:#071033; --ink:#e6ebf5; --muted:#8e98b3; --line:rgba(230,235,245,.13); --rule:rgba(230,235,245,.24);
     --accent:#a9b8ff; --glow:#6fe9dc; --glow-soft:rgba(111,233,220,.13);
-    --dot:rgba(170,195,255,.07);
+    --dot:rgba(170,195,255,.08);
     --card:rgba(255,255,255,.035); --card-line:rgba(255,255,255,.09); --card-shadow:0 12px 40px rgba(0,0,0,.35);
-    --guide:rgba(155,184,255,.18); --glow-a:rgba(72,104,255,.2); --glow-b:rgba(44,190,205,.06);
-    --aur-1:rgba(80,110,255,.16); --aur-2:rgba(60,220,210,.09);
-    --sans:"Geist","Noto Sans KR",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --monof:"Geist Mono",var(--monof);
+    --guide:rgba(155,184,255,.18); --glow-a:rgba(56,96,255,.32); --glow-b:rgba(40,80,200,.12);
+    --aur-1:rgba(70,110,255,.22); --aur-2:rgba(60,200,230,.08);
+    --sans:"Space Grotesk","Noto Sans KR",system-ui,sans-serif; --monof:"Space Mono","Noto Sans KR",ui-monospace,monospace;
     font-family:var(--sans); color:var(--ink); line-height:1.55;
   }
   :root[data-look="light"]{
@@ -52,9 +52,9 @@
   .hero-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;padding-top:24px}
   .hero-grid{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4vw,56px) 0}
   .eyebrow{color:var(--accent);margin:0 0 16px;font-size:11px}
-  h1{font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;font-size:clamp(50px,6.3vw,96px)}
+  h1{font-weight:500;line-height:1;letter-spacing:-.04em;margin:0;font-size:clamp(50px,6.3vw,96px)}
   h1 .ol{color:transparent;-webkit-text-stroke:1.2px var(--ink);font-weight:400}
-  h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--accent);font-size:1.1em;line-height:.9}
+  h1 em,h2 em{font-style:normal;color:var(--accent)}
   .lede{font-size:clamp(16px,1.35vw,19px);max-width:34ch;line-height:1.5;margin:26px 0 18px}
   .cta{display:inline-block;border-bottom:1px solid var(--rule);padding:8px 0;text-decoration:none;font-weight:500}
   .hero-links{font-size:13px;margin-top:18px}
@@ -183,7 +183,7 @@ html{scroll-behavior:smooth}
 .section-label,.origin-tags,.origin-figure figcaption{font-family:var(--monof);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
 .story,.philosophy,.research-intro,.tl-sec,.colophon{padding:clamp(38px,6vw,82px) 0}
 .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:start}
-h2{font-weight:500;line-height:1;letter-spacing:-.05em;margin:0;font-size:clamp(40px,6vw,85px)}
+h2{font-weight:500;line-height:1.02;letter-spacing:-.035em;margin:0;font-size:clamp(40px,6vw,85px)}
 em{font-style:normal;color:var(--accent)}
 main p{max-width:68ch}
 .lead{font-size:clamp(20px,2.4vw,32px);font-weight:500;line-height:1.25;letter-spacing:-.025em}

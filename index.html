@@ -19,7 +19,7 @@
     --accent:#8fa2ff; --glow:#1fe0d4; --glow-soft:rgba(31,224,212,.16);
     --stage-a:#11247a; --stage-b:#060926; --dot:rgba(31,224,212,.14);
     --card:rgba(16,24,72,.72); --card-line:rgba(31,224,212,.22); --card-shadow:0 8px 30px rgba(0,0,0,.35);
-    --guide:rgba(155,184,255,.22);
+    --guide:rgba(155,184,255,.22); --glow-a:rgba(30,75,255,.55); --glow-b:rgba(17,36,122,.5); --star:#5ef2e6;
     font-family:"Figtree","Noto Sans KR",Arial,sans-serif; color:var(--ink); line-height:1.55;
   }
   :root[data-look="light"]{
@@ -27,7 +27,7 @@
     --accent:#253caa; --glow:#14c9a6; --glow-soft:rgba(20,201,166,.16);
     --stage-a:#ffffff; --stage-b:#eef2ef; --dot:rgba(32,33,31,.09);
     --card:#ffffff; --card-line:rgba(32,33,31,.08); --card-shadow:0 6px 24px rgba(28,40,36,.08);
-    --guide:rgba(32,33,31,.18);
+    --guide:rgba(32,33,31,.18); --glow-a:rgba(20,201,166,.14); --glow-b:rgba(37,60,170,.05); --star:#14c9a6;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--paper);color:var(--ink);transition:background .4s,color .4s}
@@ -55,33 +55,57 @@
   .hero-foot{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;font-size:11px;line-height:1.7}
   .hero-foot span{color:var(--accent)}
 
-  /* ── Stage ─────────────────────────────────────────── */
-  figure.sim{margin:0}
-  .stage{position:relative;height:clamp(560px,46vw,660px);overflow:hidden;border:1px solid var(--line);
-    background:radial-gradient(ellipse at 52% 48%,var(--stage-a) 0%,var(--stage-b) 78%);transition:background .4s}
-  .stage::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:9px 9px;
-    -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
-  .guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--guide)}
+  /* ── Floating hero: no box. Night sky, stars and the truck share one full-bleed band ── */
+  .band{--edge:calc(max(0px,(100% - 1320px)/2) + 5vw);--cw:calc(min(100%,1320px) - 10vw);position:relative;overflow:hidden;
+    background:radial-gradient(circle at var(--gx,72%) var(--gy,50%),var(--glow-a) 0%,var(--glow-b) 24%,transparent 58%),var(--paper);transition:background .4s}
+  .sky{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:9px 9px;
+    -webkit-mask-image:radial-gradient(ellipse at var(--gx,72%) var(--gy,50%),#000 10%,transparent 62%);mask-image:radial-gradient(ellipse at var(--gx,72%) var(--gy,50%),#000 10%,transparent 62%)}
+  .star{position:absolute;width:calc(var(--z)*1px);height:calc(var(--z)*1px);fill:var(--star);filter:drop-shadow(0 0 6px var(--star));animation:tw 3.4s ease-in-out infinite alternate;transform-origin:center}
+  @keyframes tw{from{transform:scale(.78);opacity:.4}to{transform:scale(1.06);opacity:1}}
+  .hero-page{position:relative;z-index:2;pointer-events:none;padding-bottom:0}
+  .hero-page a,.hero-page button{pointer-events:auto}
+  .hero-page .nav{border-bottom-color:var(--line)}
+  :root:not([data-look="light"]) h1{text-shadow:0 0 30px rgba(30,75,255,.6)}
+  .foot-page{position:relative;z-index:2;padding-bottom:18px}
+  .foot-page .hero-foot{border-color:var(--line)}
+  .stage{position:relative}
   canvas#sim{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
   canvas#sim.dragging{cursor:grabbing} canvas#sim.hovering{cursor:pointer}
   .overlay{position:absolute;inset:0;pointer-events:none}
-  .overlay > *{pointer-events:auto}
-
+  .ui{position:absolute;inset:14px 16px;pointer-events:none}
+  .ui > *{pointer-events:auto}
+  .cap-link{display:inline-block;margin-top:5px;font-size:10px;text-decoration:none;color:var(--glow)}
+  @media (min-width:1081px){
+    .band{display:flex;flex-direction:column;min-height:clamp(720px,100svh,980px)}
+    .hero-page{flex:1;display:flex;flex-direction:column;width:100%}
+    .hero-head{flex:1;display:flex;flex-direction:column}
+    .hero-copy{margin:auto 0;max-width:min(520px,40%);padding:24px 0 48px}
+    .stage{position:absolute;inset:0;z-index:1}
+    .ui{inset:auto;top:118px;bottom:66px;left:calc(var(--edge) + var(--cw)*.41);right:var(--edge)}
+    .cards{right:var(--edge) !important}
+    .foot-page{width:100%}
+  }
+  @media (max-width:1080px){
+    .hero-copy{padding:28px 0 8px}
+    .stage{height:clamp(540px,74vw,680px)}
+  }
   .topbar{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-size:11px}
   .pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--card-line);border-radius:99px;padding:5px 11px;box-shadow:var(--card-shadow);font-weight:600;font-size:11px}
   .pill i{width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 0 var(--glow);animation:ping 1.8s infinite}
   @keyframes ping{0%{box-shadow:0 0 0 0 var(--glow-soft)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
   .topbar a{text-decoration:none;font-weight:600}
 
-  .chips{position:absolute;top:52px;left:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .chips{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
   .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--card-line);background:var(--card);border-radius:99px;padding:3px 10px 3px 5px;font-size:11.5px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.2s}
   .chip b{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--line);font:600 8.5px ui-monospace,monospace;color:var(--muted)}
   .chip[aria-pressed="true"]{border-color:var(--glow);box-shadow:0 0 0 3px var(--glow-soft)}
   .chip[aria-pressed="true"] b{background:var(--glow);border-color:var(--glow);color:#06281f}
   .chip:hover{border-color:var(--glow)}
 
-  .cards{position:absolute;right:14px;top:50%;transform:translateY(-42%);width:150px;display:grid;gap:8px}
+  .cards{position:absolute;right:14px;top:50%;transform:translateY(-44%);width:150px;display:grid;gap:8px;z-index:2}
+  .cards .pill{justify-self:start}
+  .demo-note{margin:0;font-size:9px;color:var(--muted)}
   .tcard{background:var(--card);border:1px solid var(--card-line);border-radius:12px;padding:8px 11px;box-shadow:var(--card-shadow);backdrop-filter:blur(6px)}
   .tcard .k{font-size:9.5px;color:var(--muted)}
   .tcard .v{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
@@ -102,12 +126,12 @@
   .callout b{display:block;font-size:12px;font-weight:800;letter-spacing:-.01em}
   .callout span{display:block;font-size:10.5px;color:var(--muted)}
 
-  .caption{padding:8px 11px !important;position:absolute;left:16px;bottom:56px;max-width:min(290px,46%);background:var(--card);border:1px solid var(--card-line);border-radius:12px;padding:10px 13px;box-shadow:var(--card-shadow)}
+  .caption{padding:8px 11px !important;position:absolute;left:0;bottom:42px;max-width:min(290px,46%);background:var(--card);border:1px solid var(--card-line);border-radius:12px;padding:10px 13px;box-shadow:var(--card-shadow)}
   .caption .code{font-size:10px;color:var(--glow);font-weight:700}
   .caption h3{margin:1px 0 2px;font-size:14.5px;letter-spacing:-.02em}
   .caption p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.45}
 
-  .tl{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:12px;font-size:11px}
+  .tl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;font-size:11px}
   .play{width:28px;height:28px;border-radius:50%;border:1px solid var(--card-line);background:var(--card);display:grid;place-items:center;box-shadow:var(--card-shadow);flex:none}
   .status{display:flex;align-items:center;gap:7px;white-space:nowrap;font-weight:600;min-width:178px}
   .status i{width:7px;height:7px;border-radius:50%;background:var(--glow)}
@@ -119,7 +143,6 @@
   .clock{font-variant-numeric:tabular-nums;color:var(--muted);min-width:48px;text-align:right}
 
   .hint{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);font-size:10px;color:var(--muted);pointer-events:none;opacity:.8}
-  figure.sim figcaption{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);margin-top:10px;padding-top:10px;font-size:11px}
   .fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--muted);font-size:14px;padding:30px}
   .no-webgl .fallback{display:grid}
 
@@ -133,13 +156,16 @@
     .stage{height:auto;display:flex;flex-direction:column}
     .viewport{position:relative;height:500px}
     .cards{position:static;transform:none;width:auto;grid-template-columns:1fr 1fr;padding:0 12px 14px}
-    .caption{max-width:none;left:12px;right:12px;bottom:52px}
+    .ui{inset:12px 0}
+    .caption{max-width:none;left:12px;right:12px;bottom:44px}
+    .tl{left:12px;right:12px}
     .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;left:0;right:0;padding:2px 12px}
     .chips::-webkit-scrollbar{display:none}
     .chip{flex:none}
         .status{min-width:0}
     .status em{display:none}
     .hero-meta{font-size:10px}
+    .star{width:calc(var(--z)*.55px);height:calc(var(--z)*.55px)}
   }
   @media (min-width:641px){ .viewport{position:absolute;inset:0} }
   @media (prefers-reduced-motion:reduce){ .pill i{animation:none} }
@@ -207,7 +233,29 @@ main p{max-width:68ch}
 </style>
 </head>
 <body>
-<div class="page">
+<div class="band" id="band">
+  <div class="sky" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute"><defs><symbol id="spark" viewBox="-50 -50 100 100"><path d="M0-50C3-10 10-3 50 0C10 3 3 10 0 50C-3 10-10 3-50 0C-10-3-3-10 0-50Z"/></symbol></defs></svg>
+    <svg class="star" style="left:6%;top:10%;--z:26;animation-delay:0.7s"><use href="#spark"/></svg>
+    <svg class="star" style="left:4%;top:62%;--z:18;animation-delay:0.3s"><use href="#spark"/></svg>
+    <svg class="star" style="left:3%;top:30%;--z:10;animation-delay:1.2s"><use href="#spark"/></svg>
+    <svg class="star" style="left:34%;top:6%;--z:14;animation-delay:0.5s"><use href="#spark"/></svg>
+    <svg class="star" style="left:38%;top:90%;--z:20;animation-delay:0.2s"><use href="#spark"/></svg>
+    <svg class="star" style="left:47%;top:24%;--z:9;animation-delay:1.2s"><use href="#spark"/></svg>
+    <svg class="star" style="left:46%;top:52%;--z:30;animation-delay:2.8s"><use href="#spark"/></svg>
+    <svg class="star" style="left:44%;top:20%;--z:40;animation-delay:2.4s"><use href="#spark"/></svg>
+    <svg class="star" style="left:63%;top:84%;--z:12;animation-delay:2.3s"><use href="#spark"/></svg>
+    <svg class="star" style="left:67%;top:34%;--z:16;animation-delay:0.7s"><use href="#spark"/></svg>
+    <svg class="star" style="left:79%;top:86%;--z:26;animation-delay:1.6s"><use href="#spark"/></svg>
+    <svg class="star" style="left:78%;top:8%;--z:20;animation-delay:0.8s"><use href="#spark"/></svg>
+    <svg class="star" style="left:83%;top:48%;--z:12;animation-delay:0.5s"><use href="#spark"/></svg>
+    <svg class="star" style="left:88%;top:18%;--z:52;animation-delay:0.3s"><use href="#spark"/></svg>
+    <svg class="star" style="left:91%;top:74%;--z:40;animation-delay:0.6s"><use href="#spark"/></svg>
+    <svg class="star" style="left:96%;top:40%;--z:14;animation-delay:2.8s"><use href="#spark"/></svg>
+    <svg class="star" style="left:40%;top:62%;--z:8;animation-delay:2.5s"><use href="#spark"/></svg>
+    <svg class="star" style="left:70%;top:94%;--z:9;animation-delay:2.4s"><use href="#spark"/></svg>
+  </div>
+  <div class="page hero-page">
   <nav class="nav" aria-label="Main navigation">
     <a class="wordmark" href="#top">YC<span>✳</span></a>
     <div>
@@ -220,57 +268,52 @@ main p{max-width:68ch}
     </div>
   </nav>
 
-  <header id="top">
+    <header id="top" class="hero-head">
     <div class="hero-meta mono"><span>ENGINEERING / RESEARCH / 2026</span><span>Irvine, CA · 정윤주</span></div>
-    <div class="hero-grid">
-      <div>
+      <div class="hero-copy">
         <p class="eyebrow mono">HELLO, I'M YOONJOO CHEONG</p>
         <h1>Driven by<br>curiosity.<br><em>Unafraid of<br>failure.</em></h1>
         <p class="lede">Automobile &amp; IT Convergence undergraduate at Kookmin University. I study how autonomous systems fail, how to find those failures efficiently, and how to turn them into reproducible engineering evidence.</p>
         <a class="cta" href="#work">Explore my work ↘</a>
         <p class="hero-links"><a href="https://github.com/yoonju04">GitHub ↗</a> · <a href="https://www.linkedin.com/in/chloe-cheong-4412883b5/">LinkedIn ↗</a></p>
       </div>
+    </header>
+  </div>
 
-      <figure class="sim">
-        <div class="stage" id="stage">
-          <div class="viewport" id="viewport">
-            <svg class="guides" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
-              <g fill="none" stroke="currentColor" stroke-width=".12" vector-effect="non-scaling-stroke">
-                <circle cx="46" cy="50" r="34" vector-effect="non-scaling-stroke"/>
-                <circle cx="46" cy="50" r="22" stroke-dasharray=".6 .9" vector-effect="non-scaling-stroke"/>
-                <path d="M2 82 L92 22" stroke-dasharray="1 1.2" vector-effect="non-scaling-stroke"/>
-                <path d="M8 18 L88 88" vector-effect="non-scaling-stroke"/>
-                <path d="M46 4 V96" stroke-dasharray=".5 1" vector-effect="non-scaling-stroke"/>
-              </g>
-              <g fill="currentColor"><circle cx="12" cy="74" r=".5"/><circle cx="80" cy="30" r=".5"/><circle cx="74" cy="81" r=".5"/><circle cx="18" cy="27" r=".5"/></g>
-            </svg>
-            <canvas id="sim" aria-label="Floating 3D cutaway of a quad-motor electric pickup. Drag to rotate; click a part to isolate it."></canvas>
-            <svg class="leaders" id="leaders" aria-hidden="true"></svg>
-            <div class="overlay" id="overlay">
-              <div class="topbar mono"><span class="pill"><i></i>Live sim</span><a href="https://github.com/yoonju04/make_simulator">make_simulator ↗</a></div>
+  <div class="stage" id="stage">
+    <div class="viewport" id="viewport">
+      <canvas id="sim" aria-label="Floating 3D cutaway of a quad-motor electric pickup. Drag to rotate; click a part to isolate it."></canvas>
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <div class="overlay" id="overlay">
+        <div class="ui" id="ui">
               <div class="chips" id="chips" role="group" aria-label="Isolate a part"></div>
-              <div class="caption" id="caption" aria-live="polite"><div class="code mono" id="capCode"></div><h3 id="capTitle"></h3><p id="capText"></p></div>
+              <div class="caption" id="caption" aria-live="polite"><div class="code mono" id="capCode"></div><h3 id="capTitle"></h3><p id="capText"></p><a class="cap-link mono" href="https://github.com/yoonju04/make_simulator">make_simulator ↗</a></div>
               <div class="tl">
                 <button class="play" id="playBtn" type="button" aria-label="Pause animation">❚❚</button>
                 <span class="status"><i></i><span id="statusTxt">Assembled</span><em class="mono" id="pctTxt" style="font-style:normal;color:var(--muted)">· 0% apart</em></span>
                 <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Explode amount" />
                 <span class="clock mono" id="clock">00:00.0</span>
               </div>
-            </div>
-            <div class="fallback">This 3D preview needs WebGL.<br>Open the page in a recent desktop browser.</div>
-          </div>
+        </div>
+      </div>
+      <div class="fallback">This 3D preview needs WebGL.<br>Open the page in a recent desktop browser.</div>
+    </div>
           <div class="cards" id="cards">
+            <span class="pill mono"><i></i>Live sim</span>
             <div class="tcard"><div class="k mono">Speed</div><div class="v"><span id="tSpeed">48</span><small>km/h</small></div><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path id="spark" fill="none" stroke="var(--glow)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
             <div class="tcard"><div class="k mono">Battery SoC</div><div class="v"><span id="tSoc">82</span><small>%</small></div><div class="meter"><span id="socBar" style="width:82%"></span></div></div>
             <div class="tcard"><div class="k mono">Wheel torque</div><div class="bars" id="tqBars"><span></span><span></span><span></span><span></span></div><div class="bars-l"><span>FL</span><span>FR</span><span>RL</span><span>RR</span></div></div>
             <div class="tcard"><div class="k mono">LiDAR</div><div class="v"><span id="tLidar">1.28</span><small>M pts/s</small></div><div class="meter"><span id="lidarBar" style="width:64%"></span></div></div>
+            <p class="demo-note mono">Telemetry · demo values</p>
           </div>
-        </div>
-        <figcaption class="mono"><span>FIG. 00 — R1T-style quad-motor truck, taken apart</span><span>Telemetry: demo values</span></figcaption>
-      </figure>
-    </div>
+  </div>
+
+  <div class="page foot-page">
     <div class="hero-foot mono">AUTOMOTIVE CYBERSECURITY <span> / </span> AUTONOMOUS SYSTEMS <span> / </span> AI-DRIVEN VERIFICATION</div>
-  </header>
+  </div>
+</div>
+
+<div class="page">
 <main><section id="about" class="story" aria-labelledby="about-heading">
           <div class="section-label"><span>01 / THE ORIGIN</span><span>PERSONAL BACKGROUND</span></div>
           <div class="spread"><div><h2 id="about-heading">One machine.<br>Many minds.</h2><p class="lead">What fascinates me about automobiles is the collective effort behind every machine.</p><p>Every vehicle reflects an engineering philosophy. Mechanical engineers, software developers and technicians bring different expertise together to turn a shared vision into reality.</p><p>During a university CAD course, my team designed and built a small autonomous vehicle. I contributed to sensor placement, hardware integration and embedded control software for motor operation, steering, obstacle detection and line following.</p><p>Gear-case design constraints, Bluetooth communication issues and recurring motor failures taught me to look beyond individual components and consider how the entire system behaves. That shared effort is also what draws me to Formula 1.</p></div>
@@ -567,6 +610,20 @@ const dashed = (() => {
   l.computeLineDistances(); l.position.y = FLOOR_Y; return l;
 })();
 turntable.add(dashed);
+const gridTex = (() => {
+  const N = 1024, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
+  x.strokeStyle = 'rgba(31,224,212,1)'; x.lineWidth = 1.6;
+  for (let i = 0; i <= 44; i++) { const v = i/44*N; x.beginPath(); x.moveTo(v,0); x.lineTo(v,N); x.moveTo(0,v); x.lineTo(N,v); x.stroke(); }
+  x.globalCompositeOperation = 'destination-in';
+  const g = x.createRadialGradient(N/2,N/2,0,N/2,N/2,N/2); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(.55,'rgba(0,0,0,.45)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0,0,N,N); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+})();
+const floorGrid = new THREE.Mesh(new THREE.PlaneGeometry(17,17), new THREE.MeshBasicMaterial({ map:gridTex, transparent:true, opacity:.26, depthWrite:false, toneMapped:false }));
+floorGrid.rotation.x = -Math.PI/2; floorGrid.position.y = FLOOR_Y - .02; scene.add(floorGrid);
+const tilt = new THREE.Group(); tilt.rotation.set(.32, 0, -.18); scene.add(tilt);
+const swirl = new THREE.Mesh(new THREE.TorusGeometry(3.6,.016,6,180).rotateX(Math.PI/2),
+  new THREE.MeshBasicMaterial({ color:MINT, transparent:true, opacity:.45, toneMapped:false, depthWrite:false }));
+swirl.position.y = .2; tilt.add(swirl);
 
 /* ── UI: chips, callouts, caption ── */
 const chipsEl = $('chips');
@@ -661,26 +718,31 @@ function tickTelemetry(t, dt){
 }
 
 /* ── Layout ── */
-let W = 1, H = 1, shift = 0, Hv = 1, usableH = 1, topUI = 0, bottomUI = 1, narrow = false;
+let W = 1, H = 1, Wv = 1, Hv = 1, usableW = 1, usableH = 1, topUI = 0, bottomUI = 1, zoneL = 0, zoneR = 1, narrow = false;
+const uiEl = $('ui'), band = $('band');
+function rel(el){ const a = el.getBoundingClientRect(), v = viewport.getBoundingClientRect(); return { l:a.left-v.left, t:a.top-v.top, r:a.right-v.left, b:a.bottom-v.top }; }
 const captionEl = $('caption');
 function resize(){
   const r = viewport.getBoundingClientRect(); W = r.width; H = r.height;
   const cardsOver = getComputedStyle(cardsEl).position === 'absolute';
-  shift = cardsOver ? cardsEl.offsetWidth + 28 : 0;
   narrow = !cardsOver;
-  topUI = chipsEl.offsetTop + chipsEl.offsetHeight + 6;
-  const tl = overlay.querySelector('.tl');
-  bottomUI = narrow ? captionEl.offsetTop - 6 : tl.offsetTop - 64;
-  usableH = Math.max(200, bottomUI - topUI);
-  const delta = (topUI + bottomUI)/2 - H/2;          // move the projection centre into the free band
-  Hv = H + 2*Math.abs(delta);
+  const ui = rel(uiEl), chips = rel(chipsEl), tl = rel(overlay.querySelector('.tl')), cap = rel(captionEl);
+  zoneL = ui.l; zoneR = cardsOver ? rel(cardsEl).l - 14 : ui.r;
+  topUI = chips.b + 6;
+  bottomUI = narrow ? cap.t - 6 : tl.t - 64;
+  usableW = Math.max(200, zoneR - zoneL); usableH = Math.max(200, bottomUI - topUI);
+  const cx = (zoneL + zoneR)/2, cy = (topUI + bottomUI)/2, dx = cx - W/2, dy = cy - H/2;
+  Wv = W + 2*Math.abs(dx); Hv = H + 2*Math.abs(dy);   // shift the projection centre onto the free zone
   renderer.setSize(W, H, false);
-  camera.aspect = (W + shift) / Hv;
-  camera.setViewOffset(W + shift, Hv, shift, delta < 0 ? 2*Math.abs(delta) : 0, W, H);
+  camera.aspect = Wv / Hv;
+  camera.setViewOffset(Wv, Hv, dx < 0 ? 2*Math.abs(dx) : 0, dy < 0 ? 2*Math.abs(dy) : 0, W, H);
   camera.updateProjectionMatrix();
   leaders.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const b = band.getBoundingClientRect();
+  band.style.setProperty('--gx', Math.round(r.left - b.left + cx) + 'px');
+  band.style.setProperty('--gy', Math.round(r.top - b.top + cy) + 'px');
 }
-new ResizeObserver(resize).observe(viewport); resize();
+const layoutRO = new ResizeObserver(resize); layoutRO.observe(viewport); layoutRO.observe(chipsEl); layoutRO.observe(cardsEl); resize();
 
 let visible = true;
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(viewport);
@@ -737,6 +799,7 @@ function frame(){
   shadow.scale.setScalar(1 - bob*.35);
   orbit.material.opacity = .35 + .2*Math.sin(t*1.6);
   orbit.scale.setScalar(1 + .02*Math.sin(t*1.6));
+  tilt.rotation.y += dt*.12*motion;
 
   // wheels roll with the speed reading, LiDAR head spins, scan ping expands
   for (const s of spinners) s.spin.rotation.z += s.dir * tel.speed/13 * dt * motion;
@@ -754,7 +817,7 @@ function frame(){
   // camera eases out as the truck comes apart
   const ee = ease(explode);
   const halfW = lerp(2.75, 3.3, ee), halfH = lerp(1.45, 2.8, ee);
-  const dist = Math.max(halfH*Hv/(TAN*usableH*.92), halfW*Hv/(TAN*(W-shift)*.9));
+  const dist = Math.max(halfH*Hv/(TAN*usableH*.92), halfW*Hv/(TAN*usableW*.9));
   target.set(0, lerp(1.1, 1.98, ee), 0);
   camera.position.set(target.x + Math.cos(EL)*Math.cos(AZ)*dist, target.y + Math.sin(EL)*dist, target.z + Math.cos(EL)*Math.sin(AZ)*dist);
   camera.lookAt(target);
@@ -777,7 +840,7 @@ function frame(){
 function placeCallouts(dt){
   const show = new Set(focus === 'overview' ? (explode > .55 && !narrow ? OVERVIEW_CALLOUTS : []) : [focus]);
   if (hovered) show.add(hovered);
-  const maxX = W - shift - 8;
+  const maxX = zoneR - 8, minX = zoneL + 4, capBox = rel(captionEl);
   for (const [key, c] of Object.entries(callouts)) {
     const p = parts[key];
     c.vis = lerp(c.vis, show.has(key) ? 1 : 0, 1 - Math.pow(.001, dt));
@@ -788,10 +851,9 @@ function placeCallouts(dt){
     const [dx, dy] = LABEL_DIR[key];
     const ew = c.el.offsetWidth, eh = c.el.offsetHeight;
     let lx = ax + dx, ly = ay + dy;
-    lx = clamp(lx, 8 + (dx<0 ? ew : 0), maxX - (dx<0 ? 0 : ew));
+    lx = clamp(lx, minX + (dx<0 ? ew : 0), maxX - (dx<0 ? 0 : ew));
     const left = dx < 0 ? lx - ew : lx;
-    const capR = captionEl.offsetLeft + captionEl.offsetWidth + 8;
-    const floor = left < capR ? captionEl.offsetTop - 8 : bottomUI + 20;
+    const floor = left < capBox.r + 8 ? capBox.t - 8 : bottomUI + 20;
     ly = clamp(ly, topUI + 4 + eh/2, floor - eh/2);
     c.el.style.transform = `translate(${left.toFixed(1)}px, ${(ly - eh/2).toFixed(1)}px)`;
     const elbowX = lx - Math.sign(dx)*18;

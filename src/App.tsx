@@ -7,6 +7,7 @@ import {
   type EntryType,
   type TimelineEntry,
 } from "./content/profile.ts";
+import { Hero } from "./hero/Hero.tsx";
 
 type Filter = EntryType | "All";
 const caseNotes: Record<string, [string,string,string,string]> = {
@@ -83,13 +84,8 @@ function App() {
       <a className="skip" href="#about">
         Skip to about
       </a>
+      <Hero profile={profile} />
       <div className="page">
-        <nav className="nav" aria-label="Main navigation"><a className="wordmark" href="#top">YC<span>✳</span></a><div><a href="#about">Story</a><a href="#values">Values</a><a href="#work">Research</a><a href="#contact">Contact</a><a href={profile.contact.linkedin}>LinkedIn ↗</a><a href="/academic/">Academic version ↗</a></div></nav>
-        <header className="mast" id="top">
-          <div className="hero-meta"><span>ENGINEERING / RESEARCH / 2026</span><span>{profile.location} · {profile.nameKo}</span></div>
-          <div className="hero-grid"><div><p className="eyebrow">HELLO, I'M {profile.name.toUpperCase()}</p><h1>Driven by<br/>curiosity.<br/><em>Unafraid of<br/>failure.</em></h1></div><div className="hero-side"><span className="asterisk" aria-hidden="true">✳</span><p>Automobile & IT Convergence undergraduate at Kookmin University. I study how autonomous systems fail, how to find those failures efficiently, and how to turn them into reproducible engineering evidence.</p><a className="cta" href="#work">Explore my work ↘</a><p className="hero-links"><a href={profile.contact.github}>GitHub ↗</a> · <a href={profile.contact.linkedin}>LinkedIn ↗</a></p></div></div>
-          <div className="hero-foot">AUTOMOTIVE CYBERSECURITY <span> / </span> AUTONOMOUS SYSTEMS <span> / </span> AI-DRIVEN VERIFICATION</div>
-        </header>
         <section id="about" className="story" aria-labelledby="about-heading">
           <div className="section-label"><span>01 / THE ORIGIN</span><span>PERSONAL BACKGROUND</span></div>
           <div className="spread"><div><h2 id="about-heading">One machine.<br/>Many minds.</h2><p className="lead">What fascinates me about automobiles is the collective effort behind every machine.</p><p>Every vehicle reflects an engineering philosophy. Mechanical engineers, software developers and technicians bring different expertise together to turn a shared vision into reality.</p><p>During a university CAD course, my team designed and built a small autonomous vehicle. I contributed to sensor placement, hardware integration and embedded control software for motor operation, steering, obstacle detection and line following.</p><p>Gear-case design constraints, Bluetooth communication issues and recurring motor failures taught me to look beyond individual components and consider how the entire system behaves. That shared effort is also what draws me to Formula 1.</p></div>
